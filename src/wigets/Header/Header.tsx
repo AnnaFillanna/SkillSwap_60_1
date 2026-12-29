@@ -8,7 +8,7 @@ import { CircleImage } from '@/shared/ui/CircleImage/CircleImage';
 import { Modal } from '@/shared/ui/Modal';
 import { AllSkillsCategory } from '@/wigets/AllSkillsCategory';
 import { ModalInteractions } from '@/wigets/ModalInteractions';
-import { NotificationUI } from '@/wigets/NotificationUI';
+import { useAppSelector } from '@/store/hooks';
 import { Notification } from '@/shared/ui/Notification';
 import { ROUTES } from '@/shared/lib/constants';
 import MoonIcon from './moon.svg?react';
@@ -45,6 +45,7 @@ export const Header = ({
   const [localSearch, setLocalSearch] = useState('');
   const [isSkillsOpen, setIsSkillsOpen] = useState(false);
 
+  const { users, exchangeProposal } = useAppSelector((state) => state.user);
   const currentSearch = searchValue ?? localSearch;
   const handleSearchChange = onSearchChange ?? setLocalSearch;
 
@@ -65,9 +66,9 @@ export const Header = ({
       <div className={styles.headerContainer}>
         <Logo />
         <nav className={styles.navigation}>
-          <NavMenu text="О проекте" to={ROUTES.HOME} />
+          <NavMenu text="About" to={ROUTES.HOME} />
           <NavMenu
-            text="Все навыки"
+            text="All skills"
             hasArrow
             isOpen={isSkillsOpen}
             onClick={() => setIsSkillsOpen((open) => !open)}
@@ -77,14 +78,14 @@ export const Header = ({
           value={currentSearch}
           onChange={handleSearchChange}
           type={'search'}
-          placeholder={'Искать навык'}
+          placeholder={'Search for a skill'}
         />
         <div className={styles.actionContainer}>
           <div className={styles.actions}>
             <button
               type="button"
               className={styles.actionButton}
-              aria-label="Включить темную тему"
+              aria-label="Switch to dark theme"
               onClick={() => { }}
             >
               <MoonIcon width={24} height={24} aria-hidden />
@@ -94,7 +95,7 @@ export const Header = ({
                 <button
                   type="button"
                   className={styles.actionButton}
-                  aria-label="Уведомления"
+                  aria-label="Notifications"
                   onClick={() => setIsNotificationsOpen((open) => !open)}
                 >
                   <BellIcon width={24} height={24} aria-hidden />
@@ -102,7 +103,7 @@ export const Header = ({
                 <Link
                   to={favoritesUrl}
                   className={styles.actionButton}
-                  aria-label="Избранное"
+                  aria-label="Favorites"
                 >
                   {isHeartActive ? (
                     <HeartActiveIcon width={24} height={24} aria-hidden />
@@ -126,9 +127,9 @@ export const Header = ({
           ) : (
             <div className={styles.userGroup}>
               <Button variant={'secondary'} to={ROUTES.LOGIN}>
-                Войти
+                Log in
               </Button>
-              <Button to={ROUTES.REGISTER}>Зарегистрироваться</Button>
+              <Button to={ROUTES.REGISTER}>Sign up</Button>
             </div>
           )}
         </div>
@@ -159,26 +160,24 @@ export const Header = ({
         />
       </Modal>
 
-      {/* <Modal
+      <Modal
         variant="popover"
         isOpen={isNotificationsOpen}
         onClose={() => setIsNotificationsOpen(false)}
         className={styles.profileModal}
-        bordered={true}
+        bordered
         backdropClassName={styles.profileModalBackDrop}
       >
-        <NotificationUI
-          title=''
-          subtitle=""
-          date=""
-          hasButton={true}
-          buttonTo=''
-          onButtonClick={()=>{}}
-        />
-      </Modal> */}
+        <h2>Exchange requests</h2>
+        {exchangeProposal.length === 0 ? <p>No exchange requests yet.</p> : (
+          <ul>{exchangeProposal.map((id) => (
+            <li key={id}>Exchange requested with {users.find((user) => user.id === id)?.name ?? 'a member'}</li>
+          ))}</ul>
+        )}
+      </Modal>
       {notification && (
         <Notification
-          message="Заявка на обмен отправлена!"
+          message="Exchange request sent!"
           onClose={() => true}
           className={styles.notification}
         />

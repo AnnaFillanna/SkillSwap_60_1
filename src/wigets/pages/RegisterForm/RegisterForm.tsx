@@ -25,7 +25,7 @@ export const RegisterForm = ({
   submitText,
   bottomContent = (
     <p className={styles.loginPrompt}>
-      Уже есть аккаунт? <Link to={ROUTES.LOGIN}>Войти</Link>
+      Already have an account? <Link to={ROUTES.LOGIN}>Log in</Link>
     </p>
   ),
   ...authFormProps
@@ -49,8 +49,8 @@ export const RegisterForm = ({
           </PlaceForm>
           <ImageForm
             image={bulb}
-            title='Добро пожаловать в SkillSwap!'
-            text='Присоединяйтесь к SkillSwap и обменивайтесь знаниями и навыками с другими людьми'
+            title='Welcome to SkillSwap!'
+            text='Join SkillSwap to exchange knowledge and skills with others'
           />
         </div>
       </div>

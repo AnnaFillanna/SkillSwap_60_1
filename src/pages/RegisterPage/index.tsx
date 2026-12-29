@@ -28,11 +28,11 @@ export default function RegisterPage() {
     const isPasswordValid = password.length >= 8
 
     if (!isEmailValid) {
-      setEmailError('Введите корректный email')
+      setEmailError('Enter a valid email address')
     }
 
     if (!isPasswordValid) {
-      setPasswordError('Пароль должен содержать не менее 8 знаков')
+      setPasswordError('Password must contain at least 8 characters')
     }
 
     if (!isEmailValid || !isPasswordValid) return
@@ -47,7 +47,7 @@ export default function RegisterPage() {
       )
 
       if (emailExists) {
-        setEmailError('Email уже используется')
+        setEmailError('This email is already in use')
         return
       }
 
@@ -58,7 +58,7 @@ export default function RegisterPage() {
       )
       navigate(ROUTES.REGISTER_STEP_2)
     } catch {
-      setServerError('Не удалось сохранить данные. Попробуйте ещё раз')
+      setServerError('Could not save your details. Please try again')
     } finally {
       setIsSubmitting(false)
     }
@@ -70,7 +70,7 @@ export default function RegisterPage() {
         onSubmit={handleSubmit}
         emailError={emailError}
         passwordError={passwordError}
-        submitText={isSubmitting ? 'Проверка...' : 'Далее'}
+        submitText={isSubmitting ? 'Checking...' : 'Next'}
       />
 
       {serverError && <p role="alert">{serverError}</p>}

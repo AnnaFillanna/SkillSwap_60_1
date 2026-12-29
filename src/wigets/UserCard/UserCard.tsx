@@ -31,16 +31,7 @@ export interface UserCardProps {
   likesCount?: number
 }
 
-const formatAge = (age: number) => {
-  const lastDigit = age % 10
-  const lastTwoDigits = age % 100
-
-  if (lastTwoDigits >= 11 && lastTwoDigits <= 14) return `${age} лет`
-  if (lastDigit === 1) return `${age} год`
-  if (lastDigit >= 2 && lastDigit <= 4) return `${age} года`
-
-  return `${age} лет`
-}
+const formatAge = (age: number) => `${age} ${age === 1 ? "year" : "years"} old`
 
 const renderSkills = (skills: SkillTag[], title: string) => {
   const remainingCount = skills.length - 2
@@ -103,7 +94,7 @@ export const UserCard = ({
             className={styles.favorite}
             onClick={onFavoriteClick}
             aria-pressed={isFavorite}
-            aria-label="Избранное"
+            aria-label="Favorites"
           >
             {likesCount > 0 && <span className={styles.likesCount}>{likesCount}</span>}
             <img src={isFavorite ? heartActiveIcon : heartIcon} alt="" width={24} height={24} />
@@ -113,8 +104,8 @@ export const UserCard = ({
 
       {isExtended && about && <p className={styles.about}>{about}</p>}
 
-      {renderSkills(teachingSkills, isExtended ? 'Может научить' : 'Может научить:')}
-      {renderSkills(learningSkills, isExtended ? 'Хочет научиться' : 'Хочет научиться:')}
+      {renderSkills(teachingSkills, isExtended ? 'Can teach' : 'Can teach:')}
+      {renderSkills(learningSkills, isExtended ? 'Wants to learn' : 'Wants to learn:')}
       {!isExtended && (
         <Button
           variant={isExchangeRequested ? 'secondary' : 'primary'}
@@ -127,7 +118,7 @@ export const UserCard = ({
           }
           iconPosition="left"
         >
-          {isExchangeRequested ? 'Обмен предложен' : 'Подробнее'}
+          {isExchangeRequested ? 'Exchange requested' : 'View details'}
         </Button>
       )}
     </article>

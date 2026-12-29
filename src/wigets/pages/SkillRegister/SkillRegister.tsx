@@ -23,8 +23,8 @@ export const SkillRegister = (formProps: SkillRegisterProps) => {
             </PlaceForm>
             <ImageForm
               image={illustration}
-              title="Укажите, чем вы готовы поделиться"
-              text="Расскажите о своём навыке, чтобы другие участники могли предложить вам интересный обмен."
+              title="What would you like to share?"
+              text="Describe your skill so other members can suggest an exchange."
             />
           </div>
         </main>

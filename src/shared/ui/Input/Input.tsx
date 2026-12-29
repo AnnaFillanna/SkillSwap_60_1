@@ -90,7 +90,7 @@ export const Input = ({
         {type === 'date' && (
           <img
             src={CALENDAR_ICON_URL}
-            alt="календарь"
+            alt="Calendar"
             className={styles.calendarIcon}
             aria-hidden="true"
           />
@@ -102,7 +102,7 @@ export const Input = ({
             className={styles.togglePassword}
             onClick={() => setIsPasswordVisible((prev) => !prev)}
             disabled={disabled}
-            aria-label={isPasswordVisible ? 'Скрыть пароль' : 'Показать пароль'}
+            aria-label={isPasswordVisible ? 'Hide password' : 'Show password'}
           >
             <svg
               width="24"

@@ -73,7 +73,7 @@ function Option({ placeholder, options, value, onChange, label, disabled = false
             className={styles.clearButton}
             type="button"
             onClick={() => setSearch('')}
-            aria-label="Очистить поиск"
+            aria-label="Clear search"
           >
             <img src={cross} alt="" />
           </button>
@@ -86,7 +86,7 @@ function Option({ placeholder, options, value, onChange, label, disabled = false
         <ul className={styles.options}>
           {filteredOptions.length === 0 ? (
             <li className={styles.emptyOption} aria-disabled="true">
-              Ничего не найдено
+              No results found
             </li>
           ) : (
             filteredOptions.map((option) => (

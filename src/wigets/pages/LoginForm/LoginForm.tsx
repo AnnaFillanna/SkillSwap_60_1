@@ -30,7 +30,7 @@ export const LoginForm = ({
       className={showTitle ? `${styles.container} ${styles.containerWithTitle}` : styles.container}
     >
       <HeaderAuth className={styles.header} />
-      {showTitle && <h1 className={styles.title}>Вход</h1>}
+      {showTitle && <h1 className={styles.title}>Log in</h1>}
       <div className={styles.cards}>
         <PlaceForm className={styles.card}>
           <AuthForm

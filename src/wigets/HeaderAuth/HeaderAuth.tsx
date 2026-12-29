@@ -36,7 +36,7 @@ export const HeaderAuth = ({ className }: HeaderAuthProps) => {
         icon={<CloseIcon />}
         iconPosition="right"
       >
-        Закрыть
+        Close
       </Button>
     </header>
   )

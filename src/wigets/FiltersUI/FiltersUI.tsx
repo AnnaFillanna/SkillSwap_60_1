@@ -5,7 +5,7 @@ import type { Category } from '@/shared/ui/Checkbox'
 import styles from './FiltersUI.module.css'
 import CrossIcon from '../../shared/image/Cross.svg'
 export type FilterMode = 'all' | 'wantToLearn' | 'canTeach'
-export type Gender = 'Мужской' | 'Женский'
+export type Gender = 'Male' | 'Female'
 
 export interface FiltersState {
   mode: FilterMode
@@ -37,15 +37,15 @@ export interface FiltersProps {
   onReset: () => void
 }
 const MODE_ITEMS = [
-  { id: 'all', name: 'Все' },
-  { id: 'wantToLearn', name: 'Хочу научиться' },
-  { id: 'canTeach', name: 'Могу научить' },
+  { id: 'all', name: 'All' },
+  { id: 'wantToLearn', name: 'I want to learn' },
+  { id: 'canTeach', name: 'I can teach' },
 ]
 
 const GENDER_ITEMS = [
-  { id: 'any', name: 'Не имеет значения' },
-  { id: 'Мужской', name: 'Мужской' },
-  { id: 'Женский', name: 'Женский' },
+  { id: 'any', name: 'Any' },
+  { id: 'Male', name: 'Male' },
+  { id: 'Female', name: 'Female' },
 ]
 
 export const FiltersUI = ({
@@ -74,10 +74,10 @@ export const FiltersUI = ({
   return (
     <aside className={styles.filtersPanel}>
       <div className={styles.header}>
-        <h2 className={styles.title}>Фильтры{activeCount > 0 ? ` (${activeCount})` : ''}</h2>
+        <h2 className={styles.title}>Filters{activeCount > 0 ? ` (${activeCount})` : ''}</h2>
         {activeCount > 0 && (
           <button type="button" className={styles.reset} onClick={onReset}>
-            Сбросить
+            Reset
             <span
               className={styles.resetIcon}
               style={{
@@ -97,7 +97,7 @@ export const FiltersUI = ({
           onSelectionChange={(ids) => onModeChange(ids[0] as FilterMode)}
         />
         <div className={styles.categoryContainer}>
-          <h3 className={styles.sectionTitle}>Навыки</h3>
+          <h3 className={styles.sectionTitle}>Skills</h3>
           <div className={styles.checkboxContainer}>
             {isAllCategoriesOpen ? (
               <Checkbox
@@ -115,7 +115,7 @@ export const FiltersUI = ({
               />
             )}
             <NavMenu
-              text="Все категории"
+              text="All categories"
               onClick={() => setIsAllCategoriesOpen((prev) => !prev)}
               hasArrow
               isOpen={isAllCategoriesOpen}
@@ -124,7 +124,7 @@ export const FiltersUI = ({
           </div>
         </div>
         <div className={styles.categoryContainer}>
-          <h3 className={styles.sectionTitle}>Пол автора</h3>
+          <h3 className={styles.sectionTitle}>Member gender</h3>
           <Checkbox
             mode="radio"
             items={GENDER_ITEMS}
@@ -135,7 +135,7 @@ export const FiltersUI = ({
           />
         </div>
         <div className={styles.categoryContainer}>
-          <h3 className={styles.sectionTitle}>Город</h3>
+          <h3 className={styles.sectionTitle}>City</h3>
           <div className={styles.checkboxContainer}>
             {isAllCitiesOpen ? (
               <Checkbox
@@ -153,7 +153,7 @@ export const FiltersUI = ({
               />
             )}
             <NavMenu
-              text="Все города"
+              text="All cities"
               onClick={() => setIsAllCitiesOpen((prev) => !prev)}
               hasArrow
               isOpen={isAllCitiesOpen}

@@ -8,7 +8,7 @@ export const Step = ({step}:StepProps) => {
 
     return (
         <div className={styles.conteiner}>
-            <p className={styles.registration_title}>Шаг {step} из 3</p>
+            <p className={styles.registration_title}>Step {step} of 3</p>
             <div className={styles.registration_step}>
                 <div
                     className={

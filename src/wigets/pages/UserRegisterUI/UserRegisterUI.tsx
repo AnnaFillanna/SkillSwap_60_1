@@ -10,7 +10,7 @@ export interface UserRegisterUIProps extends Omit<FormUserProps, 'className'> {
   onClose?: () => void
 }
 
-export const UserRegisterUI = ({ onClose, ...formProps }: UserRegisterUIProps) => {
+export const UserRegisterUI = ({ onClose: _onClose, ...formProps }: UserRegisterUIProps) => {
   return (
     <div className={styles.page}>
       <div className={styles.container}>
@@ -25,8 +25,8 @@ export const UserRegisterUI = ({ onClose, ...formProps }: UserRegisterUIProps) =
             <PlaceForm className={styles.rightCard}>
               <ImageForm 
                 image={illustration}
-                title='Расскажите немного о себе'
-                text='Это поможет другим людям лучше вас узнать, чтобы выбрать для обмена'
+                title='Tell us a little about yourself'
+                text='Help other members get to know you and find a good exchange match'
                 />
             </PlaceForm>
           </div>

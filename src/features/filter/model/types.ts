@@ -1,6 +1,6 @@
 export type FilterMode = 'all' | 'wantToLearn' | 'canTeach'
 
-export type FilterGender = 'Мужской' | 'Женский'
+export type FilterGender = 'Male' | 'Female'
 
 export interface FilterParams {
   mode: FilterMode

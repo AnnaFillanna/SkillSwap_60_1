@@ -57,7 +57,7 @@ export const Button = ({
         <button
           type="button"
           className={styles.icon}
-          aria-label="Удалить"
+          aria-label="Remove"
           disabled={disabled}
           onClick={handleRemoveClick}
           {...rest}

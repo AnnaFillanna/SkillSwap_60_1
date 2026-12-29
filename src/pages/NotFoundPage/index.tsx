@@ -19,14 +19,14 @@ const ERROR_CONFIG: Record<
 > = {
   404: {
     imageSrc: error404Img,
-    title: 'Страница не найдена',
+    title: 'Page not found',
     description:
-      'К сожалению, эта страница недоступна. Вернитесь на главную страницу или попробуйте позже',
+      'This page is unavailable. Return to the home page or try again later',
   },
   500: {
     imageSrc: error500Img,
-    title: 'На сервере произошла ошибка',
-    description: 'Попробуйте позже или вернитесь на главную страницу',
+    title: 'Something went wrong',
+    description: 'Try again later or return to the home page',
   },
 };
 

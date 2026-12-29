@@ -22,7 +22,7 @@ const notificationsSlice = createSlice({
     addExchangeNotification: (state, action: PayloadAction<Omit<ExchangeNotification, 'date'>>) => {
       state.items.unshift({
         ...action.payload,
-        date: new Date().toLocaleString('ru-RU'),
+        date: new Date().toLocaleString('en-GB'),
       })
     },
     clearNotifications: (state) => {

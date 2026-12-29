@@ -63,26 +63,26 @@ export const CatalogPageUI = ({
             )}
 
             <UserCardsContainer
-              title={`Подходящие предложения: ${results.users.length}`}
+              title={`Matching offers: ${results.users.length}`}
               users={results.users}
               onCardClick={onCardClick}
               button={{
-                label: results.sortLabel ?? 'Сначала новые',
+                label: results.sortLabel ?? 'Newest first',
                 onClick: results.onSortClick,
                 icon: <span aria-hidden="true">↕</span>,
                 iconPosition: 'left',
               }}
             />
 
-            {results.users.length === 0 && <p>Подходящие предложения не найдены</p>}
+            {results.users.length === 0 && <p>No matching offers found</p>}
           </>
         ) : (
           <>
             <UserCardsContainer
-              title="Популярное"
+              title="Popular"
               users={popularUsers}
               button={{
-                label: 'Смотреть все',
+                label: 'View all',
                 onClick: onShowAllPopular,
                 icon: <span aria-hidden="true">›</span>,
                 iconPosition: 'right',
@@ -90,17 +90,17 @@ export const CatalogPageUI = ({
             />
 
             <UserCardsContainer
-              title="Новое"
+              title="New"
               users={newUsers}
               button={{
-                label: 'Смотреть все',
+                label: 'View all',
                 onClick: onShowAllNew,
                 icon: <span aria-hidden="true">›</span>,
                 iconPosition: 'right',
               }}
             />
 
-            <UserCardsContainer title="Рекомендуем" users={recommendedUsers} />
+            <UserCardsContainer title="Recommended" users={recommendedUsers} />
           </>
         )}
       </div>

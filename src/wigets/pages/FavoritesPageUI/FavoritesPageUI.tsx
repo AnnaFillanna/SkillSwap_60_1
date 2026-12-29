@@ -36,12 +36,12 @@ export const FavoritesPageUI = ({
           <Filter filters={filters} onChange={onFiltersChange} />
         </div>
         <div className={styles.cardsList}>
-          <UserCardsContainer title="Избранное" users={users} />
+          <UserCardsContainer title="Favorites" users={users} />
           {users.length === 0 && (
             <div className={styles.emptyContainer}>
-              <p className={styles.emptyMessage}>В избранном пока никого нет</p>
+              <p className={styles.emptyMessage}>You have no favorites yet</p>
               <Button variant="secondary" to="/" className={styles.emptyButton}>
-                Вернуться в каталог
+                Back to catalog
               </Button>
             </div>
           )}

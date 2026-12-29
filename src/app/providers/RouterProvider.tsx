@@ -18,15 +18,15 @@ const AllSkillsPage = lazy(() => import('@/pages/AllSkillsPage'))
 export function AppRouter() {
   return (
     <BrowserRouter>
-      <Suspense fallback={<div>Загрузка...</div>}>
+      <Suspense fallback={<div>Loading...</div>}>
         <Routes>
           <Route path={ROUTES.HOME} element={<CatalogPage />} />
           <Route path={ROUTES.SKILL} element={<SkillPage />} />
           <Route path={ROUTES.FAVORITES} element={<ProtectedRoute><FavoritesPage /></ProtectedRoute>} />
           <Route path={ROUTES.LOGIN} element={<LoginPage />} />
           <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
-          <Route path={ROUTES.REGISTER_STEP_2} element={<ProtectedRoute><UserRegisterPage /></ProtectedRoute>} />
-          <Route path={ROUTES.REGISTER_STEP_3} element={<ProtectedRoute><CreateSkillPage /></ProtectedRoute>} />
+          <Route path={ROUTES.REGISTER_STEP_2} element={<ProtectedRoute registrationStep={2}><UserRegisterPage /></ProtectedRoute>} />
+          <Route path={ROUTES.REGISTER_STEP_3} element={<ProtectedRoute registrationStep={3}><CreateSkillPage /></ProtectedRoute>} />
           <Route path={ROUTES.ALL_SKILLS} element={<AllSkillsPage />} />
 
           {/* Защищённые маршруты — добавь PrivateRoute обёртку */}

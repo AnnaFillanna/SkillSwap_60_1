@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { DayPicker } from 'react-day-picker'
-import { ru } from 'date-fns/locale'
+import { enGB } from 'date-fns/locale'
 import 'react-day-picker/style.css'
 import styles from './Calendar.module.css'
 import { Button } from '../Button'
@@ -39,7 +39,7 @@ export const Calendar = ({
     <div className={styles.wrapper}>
       <DayPicker
         mode="single"
-        locale={ru}
+        locale={enGB}
         selected={draftDate}
         onSelect={setDraftDate}
         defaultMonth={defaultMonth ?? value ?? new Date(2000, 3, 27)}
@@ -52,10 +52,10 @@ export const Calendar = ({
 
       <div className={styles.actions}>
         <Button type="button" variant="secondary" onClick={handleCancel}>
-          Отменить
+          Cancel
         </Button>
         <Button type="button" onClick={handleConfirm}>
-          Выбрать
+          Select
         </Button>
       </div>
     </div>

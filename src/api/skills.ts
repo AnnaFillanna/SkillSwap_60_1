@@ -4,7 +4,12 @@ const BASE_URL = '/db'
 const STORAGE_KEY = 'skillswap_created_skills'
 
 function getCreatedSkills(): Skill[] {
-  return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
+  try {
+    const value = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
+    return Array.isArray(value) ? value : []
+  } catch {
+    return []
+  }
 }
 
 export function saveSkill(skill: Skill): void {

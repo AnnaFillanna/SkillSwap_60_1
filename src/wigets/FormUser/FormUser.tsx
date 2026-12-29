@@ -10,7 +10,7 @@ import { format, isValid, parseISO } from 'date-fns'
 import { Modal } from '@/shared/ui/Modal'
 import { Calendar } from '@/shared/ui/Calendar'
 
-export type GenderOption = 'Не указан' | 'Мужской' | 'Женский'
+export type GenderOption = 'Not specified' | 'Male' | 'Female'
 
 export interface FormUserValues {
     avatar: File | null
@@ -32,7 +32,7 @@ export interface FormUserProps {
     className?: string
 }
 
-const GENDER_OPTIONS: GenderOption[] = ['Не указан', 'Мужской', 'Женский']
+const GENDER_OPTIONS: GenderOption[] = ['Not specified', 'Male', 'Female']
 
 const MIN_BIRTH_DATE = '1920-01-01'
 const MAX_BIRTH_DATE = new Date().toISOString().slice(0, 10)
@@ -88,7 +88,7 @@ export const FormUser = ({
         toIsoDate(initialValues?.birthDate ?? '')
     )
     const [gender, setGender] = useState<GenderOption>(
-        initialValues?.gender ?? 'Не указан'
+        initialValues?.gender ?? 'Not specified'
     )
     const [city, setCity] = useState<string>(initialValues?.city ?? '')
     const [categoryIds, setCategoryIds] = useState<string[]>(initialValues?.categoryIds ?? [])
@@ -194,7 +194,7 @@ export const FormUser = ({
     if (date) {
       const iso = format(date, 'yyyy-MM-dd')
       if (iso < MIN_BIRTH_DATE || iso > MAX_BIRTH_DATE) {
-        setDateError('Выберите дату с 01.01.1920 по сегодняшний день')
+        setDateError('Choose a date between 01.01.1920 and today')
         return
       }
       setBirthDateIso(iso)
@@ -209,7 +209,7 @@ export const FormUser = ({
             <div
               role="button"
               tabIndex={0}
-              aria-label="Загрузить аватар"
+              aria-label="Upload avatar"
               className={`${styles.avatarDropzone} ${isDragging ? styles.avatarDragging : ''}`}
               onClick={() => fileInputRef.current?.click()}
               onKeyDown={(e) => {
@@ -228,7 +228,7 @@ export const FormUser = ({
               {avatarPreviewUrl ? (
                 <img
                   src={avatarPreviewUrl}
-                  alt="Аватар пользователя"
+                  alt="User avatar"
                   className={styles.avatarPreview}
                 />
               ) : (
@@ -260,13 +260,13 @@ export const FormUser = ({
             </div>
           </div>
 
-          <Input label="Имя" placeholder="Введите ваше имя" value={name} onChange={setName} />
+          <Input label="Name" placeholder="Enter your name" value={name} onChange={setName} />
 
           <div className={styles.row}>
             <div className={styles.field} style={{ minWidth: 0 }}>
               <Input
                 type="date"
-                label="Дата рождения"
+                label="Date of birth"
                 value={birthDateIso}
                 onChange={setBirthDateIso}
                 min={MIN_BIRTH_DATE}
@@ -281,8 +281,8 @@ export const FormUser = ({
 
             <div className={styles.field} style={{ minWidth: 0 }}>
               <Option
-                label="Пол"
-                placeholder="Не указан"
+                label="Gender"
+                placeholder="Not specified"
                 options={GENDER_OPTIONS}
                 value={gender}
                 onChange={(v) => setGender(v as GenderOption)}
@@ -292,8 +292,8 @@ export const FormUser = ({
 
           <div className={styles.field}>
             <Option
-              label="Город"
-              placeholder="Не указан"
+              label="City"
+              placeholder="Not specified"
               options={cities}
               value={city || null}
               onChange={setCity}
@@ -301,7 +301,7 @@ export const FormUser = ({
           </div>
 
           <div className={styles.field}>
-            <span className={styles.label}>Категория навыка, которому хотите научиться</span>
+            <span className={styles.label}>Category you want to learn</span>
             <button
               type="button"
               className={`${styles.control} ${openDropdown === 'category' ? styles.controlOpen : ''}`}
@@ -310,7 +310,7 @@ export const FormUser = ({
               }}
             >
               <span className={selectedCategoryLabel ? styles.valueText : styles.placeholder}>
-                {selectedCategoryLabel || 'Выберите категорию'}
+                {selectedCategoryLabel || 'Choose a category'}
               </span>
               <span className={styles.iconRight}>
                 <ChevronIcon open={openDropdown === 'category'} />
@@ -342,7 +342,7 @@ export const FormUser = ({
           </div>
 
           <div className={styles.field}>
-            <span className={styles.label}>Подкатегория навыка, которому хотите научиться</span>
+            <span className={styles.label}>Subcategory you want to learn</span>
             <button
               type="button"
               disabled={categoryIds.length === 0}
@@ -354,7 +354,7 @@ export const FormUser = ({
               }}
             >
               <span className={selectedSubcategoryLabel ? styles.valueText : styles.placeholder}>
-                {selectedSubcategoryLabel || 'Выберите подкатегорию'}
+                {selectedSubcategoryLabel || 'Choose a subcategory'}
               </span>
               <span className={styles.iconRight}>
                 <ChevronIcon open={openDropdown === 'subcategory'} />
@@ -387,10 +387,10 @@ export const FormUser = ({
 
           <div className={styles.actions}>
             <Button variant="secondary" fullWidth onClick={onBack}>
-              Назад
+              Back
             </Button>
             <Button type="submit" variant="primary" fullWidth>
-              Продолжить
+              Continue
             </Button>
           </div>
           <Modal

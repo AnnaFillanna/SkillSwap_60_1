@@ -41,8 +41,8 @@ export const ProfilePageUI = ({ user, onSave }: ProfilePageUIProps) => {
             <ProfileInterface
               user={user}
               genderOptions={[
-                { value: 'male', label: 'Мужской' },
-                { value: 'female', label: 'Женский' },
+                { value: 'male', label: 'Male' },
+                { value: 'female', label: 'Female' },
               ]}
               cityOptions={[...CITIES]}
               onSave={onSave}

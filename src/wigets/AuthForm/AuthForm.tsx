@@ -17,8 +17,8 @@ export interface AuthFormProps {
 }
 
 export const AuthForm = ({
-  passwordPlaceholder = 'Введите пароль',
-  submitText = 'Войти',
+  passwordPlaceholder = 'Enter your password',
+  submitText = 'Log in',
   passwordHelperText,
   emailError,
   passwordError,
@@ -42,9 +42,9 @@ export const AuthForm = ({
           variant="secondary"
           fullWidth
           icon={<img src={googleIcon} alt="" className={styles.socialIcon} />}
-          onClick={() => {}}
+          disabled
         >
-          Продолжить с Google
+          Continue with Google
         </Button>
 
         <Button
@@ -52,14 +52,16 @@ export const AuthForm = ({
           variant="secondary"
           fullWidth
           icon={<img src={appleIcon} alt="" className={styles.socialIcon} />}
-          onClick={() => {}}
+          disabled
         >
-          Продолжить с Apple
+          Continue with Apple
         </Button>
       </div>
 
+      <p>Google and Apple sign-in are not available yet. Please use email.</p>
+
       <div className={styles.divider}>
-        <span className={styles.dividerText}>или</span>
+        <span className={styles.dividerText}>or</span>
       </div>
 
       <div className={styles.fields}>
@@ -67,7 +69,7 @@ export const AuthForm = ({
           type="email"
           name="email"
           label="Email"
-          placeholder="Введите email"
+          placeholder="Enter your email"
           error={emailError}
           invalid={Boolean(credentialsError)}
           value={email}
@@ -77,7 +79,7 @@ export const AuthForm = ({
         <Input
           type="password"
           name="password"
-          label="Пароль"
+          label="Password"
           placeholder={passwordPlaceholder}
           helperText={passwordHelperText}
           error={credentialsError || passwordError}

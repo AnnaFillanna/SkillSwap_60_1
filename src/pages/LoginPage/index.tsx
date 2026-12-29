@@ -26,7 +26,7 @@ export default function LoginPage() {
       navigate(ROUTES.HOME, { replace: true })
     } catch {
       setError({
-        message: 'Не удалось выполнить вход. Попробуйте ещё раз.',
+        message: 'Could not log in. Please try again.',
         kind: 'server',
       })
     } finally {
@@ -40,16 +40,16 @@ export default function LoginPage() {
 
       <LoginForm
         onSubmit={handleSubmit}
-        welcomeTitle={error ? 'С возвращением в SkillSwap!' : 'Добро пожаловать в SkillSwap!'}
+        welcomeTitle={error ? 'Welcome back to SkillSwap!' : 'Welcome to SkillSwap!'}
         welcomeText={
           error
-            ? 'Обменивайтесь знаниями и навыками с другими людьми'
-            : 'Присоединяйтесь к SkillSwap и обменивайтесь знаниями и навыками с другими людьми'
+            ? 'Exchange knowledge and skills with others'
+            : 'Join SkillSwap to exchange knowledge and skills with others'
         }
         showRegisterLink={Boolean(error)}
         showTitle={Boolean(error)}
         credentialsError={error?.kind === 'credentials' ? error.message : undefined}
-        registerLink={<Link to={ROUTES.REGISTER}>Зарегистрироваться</Link>}
+        registerLink={<Link to={ROUTES.REGISTER}>Sign up</Link>}
       />
     </main>
   )
