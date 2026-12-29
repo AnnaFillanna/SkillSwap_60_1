@@ -1,147 +1,154 @@
 # SkillSwap
 
-Платформа обмена навыками.
+A collaborative skill-sharing platform where people can offer what they know and discover what they want to learn.
 
----
+The interface, calendar, validation messages and bundled demo content are in English.
 
-## Быстрый старт
+## Quick start
+
+Use Node.js 20 or newer. From the repository directory:
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Открой адрес, который Vite напечатает в терминале (обычно http://localhost:5173). Терминал с сервером должен оставаться открытым.
+Open the Local URL printed by Vite, usually http://localhost:5173/. Keep the terminal running while you use the app.
 
-English setup and demo login: [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md).
+For a fixed local address:
 
----
+```bash
+npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+Then open http://127.0.0.1:5173/.
+
+See [Local development](LOCAL_DEVELOPMENT.md) for troubleshooting and build instructions.
+
+## Demo account
+
+- Email: `maria@example.com`
+- Password: `maria2026`
+
+You can also create a local account using the three-step registration form.
+
+This is a frontend demo. Profiles, skills, favorites and exchange requests are stored in the browser. The demo credentials are public; Google and Apple sign-in are not connected. Existing user-entered content keeps its original language.
+
+## Features
+
+- Browse skill offers and member profiles.
+- Search and filter by skills, city and gender.
+- Register, log in and edit a local profile.
+- Save members to favorites.
+- Send and view locally stored exchange requests.
 
 ## State management
 
-Проект использует **Redux Toolkit**. Store настроен в `src/store/index.ts`.
+The project uses **Redux Toolkit**. The store is configured in `src/store/index.ts`.
 
-Для работы со store используй типизированные хуки из `src/store/hooks.ts` — `useAppDispatch` и `useAppSelector` вместо оригинальных из react-redux.
+Use the typed `useAppDispatch` and `useAppSelector` hooks from `src/store/hooks.ts` instead of the untyped React Redux hooks.
 
----
+## Project structure
 
-## Структура проекта
-
-```
+```text
 src/
-├── api/                  # fetch-функции для загрузки JSON-моков
+├── api/                  # JSON fixture loading and local persistence
 ├── app/
-│   ├── providers/        # StoreProvider, RouterProvider
-│   └── styles/           # global.css с CSS-переменными
-├── entities/             # Доменные модели: Skill, User, Request
-│   ├── skill/
-│   ├── user/
-│   └── request/
-├── features/             # Фичи: auth, skills, favorites, requests
-├── pages/                # Страницы приложения
+│   ├── providers/        # StoreProvider and RouterProvider
+│   └── styles/           # Global styles and CSS variables
+├── entities/             # User, skill, request and notification models
+├── features/             # Authentication, filtering and skill form logic
+├── pages/                # Application pages
 ├── shared/
-│   ├── hooks/            # useDebounce, useLocalStorage
-│   ├── lib/              # constants, helpers
-│   ├── types/            # общие TypeScript-типы
-│   └── ui/               # атомарные компоненты
-├── store/                # Redux store и типизированные хуки
-└── widgets/              # Составные блоки: Header, SkillCard, FiltersBar
+│   ├── hooks/            # Shared React hooks
+│   ├── lib/              # Constants and helpers
+│   ├── types/            # Shared TypeScript types
+│   └── ui/               # Reusable UI components
+├── store/                # Redux store and typed hooks
+└── wigets/               # Composite UI blocks (existing directory name)
 
 public/
-└── db/
-    ├── skills.json       # Добавь сюда моки навыков
-    └── users.json        # Добавь сюда моки пользователей
+├── db/
+│   ├── skills.json       # Demo skill offers
+│   └── users.json        # Demo members
+├── fonts/
+└── images/
 ```
 
----
+## Demo data
 
-## Моки данных
+`public/db/skills.json` and `public/db/users.json` contain English demo data. Object types are defined in `src/shared/types/index.ts`.
 
-Файлы `public/db/skills.json` и `public/db/users.json` содержат демонстрационные данные на английском языке.
+Local profile changes override the corresponding demo member by ID. Browser data is separate for `localhost` and `127.0.0.1`.
 
-Структура объектов описана в `src/shared/types/index.ts`.
+## Available scripts
 
----
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Type-check and create the production build in `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run ESLint and Stylelint |
+| `npm run lint:fix` | Automatically fix supported lint issues |
+| `npm run format` | Format files with Prettier |
+| `npm run test` | Run tests once |
+| `npm run test:watch` | Run tests in watch mode |
+| `npm run test:coverage` | Run coverage reporting (configured target: 70%) |
 
-## Доступные скрипты
+## Routing
 
-| Скрипт | Что делает |
-|--------|------------|
-| `npm run dev` | Запуск dev-сервера |
-| `npm run build` | Сборка для продакшена |
-| `npm run lint` | Проверка ESLint + Stylelint |
-| `npm run lint:fix` | Автоисправление lint-ошибок |
-| `npm run format` | Форматирование через Prettier |
-| `npm run test` | Запуск тестов |
-| `npm run test:watch` | Тесты в watch-режиме |
-| `npm run test:coverage` | Покрытие (цель ≥ 70%) |
+Routes are defined in `src/shared/lib/constants.ts` under `ROUTES`. Pages are loaded lazily by `src/app/providers/RouterProvider.tsx`.
 
----
+`src/wigets/ProtectedRoute/ProtectedRoute.tsx` handles protected pages and registration-step prerequisites. Protected pages wait for session restoration before deciding whether to redirect to login.
 
-## Роутинг
+## Environment variables
 
-Маршруты объявлены в `src/shared/lib/constants.ts` → `ROUTES`.
+For optional local Vite settings, create `.env.local`, which is excluded from Git:
 
-Lazy-загрузка уже настроена в `src/app/providers/RouterProvider.tsx`.
-
-Для защищённых маршрутов добавь компонент `PrivateRoute` в `src/features/auth/ui/`.
-
----
-
-## Переменные окружения
-
-Создай `.env.local` для локальных настроек (в `.gitignore` уже исключён):
-
-```
+```dotenv
 VITE_APP_TITLE=SkillSwap
 ```
 
-Доступ в коде: `import.meta.env.VITE_APP_TITLE`
+Vite exposes these values through `import.meta.env`, for example `import.meta.env.VITE_APP_TITLE`. The current page title is defined in `index.html`.
 
----
+## Team workflow
 
-## Git-процесс
+`develop` is the repository's default development branch. Submit team changes through a pull request into `develop`; reserve `main` for stable releases.
 
-```
-main        ← только стабильный код, не трогаем напрямую
-└── develop ← основная ветка разработки, PR только сюда
-    └── feature/catalog-filters   ← твоя задача
-        └── → PR → code review → merge в develop
-```
+Start a task:
 
-Перед началом каждой задачи:
 ```bash
 git checkout develop
 git pull
-git checkout -b feature/название-задачи
+git checkout -b feature/task-name
 ```
 
-После завершения:
+Publish your branch:
+
 ```bash
-git push -u origin feature/название-задачи
-# открываешь PR из своей ветки → в develop
+git push -u origin feature/task-name
 ```
 
-Ветки называй: `feature/`, `fix/`, `refactor/`, `docs/`, `chore/`
+Then open a pull request into `develop` for code review.
 
-Коммиты по [Conventional Commits](https://www.conventionalcommits.org/ru/):
+Use branch prefixes such as `feature/`, `fix/`, `refactor/`, `docs/` or `chore/`, and follow Conventional Commits:
+
+```text
+feat: add category filters
+fix: correct mobile card layout
+refactor: extract favorites logic into a hook
 ```
-feat: добавить фильтр по категориям
-fix: исправить отображение карточки на мобильном
-refactor: вынести логику избранного в хук
+
+The team's guideline is approximately 200 changed lines per PR. Merges are handled by the team lead or their deputy. Do not force-push or run `merge --no-ff` into `develop`.
+
+## Validation and CI
+
+Before submitting changes, run:
+
+```bash
+npm run test
+npm run lint
+npm run build
 ```
 
-PR — не больше ~200 строк изменений. Вливает только тимлид или его заместитель. `--force` и `merge --no-ff` в `develop` запрещены.
-
----
-
-## CI
-
-GitHub Actions запускается на каждый push и PR:
-- `npm run lint`
-- `tsc --noEmit`
-- `npm run test`
-- `npm run build`
-
-Если CI красный — PR не мержится.
-
+The GitHub Actions CI workflow includes linting, type checking, tests and a production build. Do not merge a PR with failing checks.
