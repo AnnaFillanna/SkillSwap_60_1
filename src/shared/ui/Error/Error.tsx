@@ -11,7 +11,7 @@ export interface ErrorProps {
 export const Error = ({ imageSrc, title, description }: ErrorProps) => {
 
   const handleReportError = () => {
-    console.log('Сообщить об ошибке: кнопка-заглушка');
+    console.log('Report an error: кнопка-заглушка');
   };
 
   return (
@@ -25,10 +25,10 @@ export const Error = ({ imageSrc, title, description }: ErrorProps) => {
 
       <div className={styles.actions}>
         <Button variant="secondary" onClick={handleReportError} fullWidth>
-          Сообщить об ошибке
+          Report an error
         </Button>
         <Button variant="primary" to={ROUTES.HOME} fullWidth>
-          На главную
+          Back to home
         </Button>
       </div>
     </div>

@@ -43,7 +43,7 @@ export const InfoSkill = ({
   onSubmit,
   onProposeExchange,
   className,
-  textButton = 'Предложить обмен',
+  textButton = 'Request an exchange',
   hasExchangeProposal = false,
 }: InfoSkillProps) => {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -81,10 +81,10 @@ export const InfoSkill = ({
               fullWidth
               onClick={onEdit}
             >
-              Редактировать
+              Edit
             </Button>
             <Button variant="primary" fullWidth onClick={onSubmit}>
-              Готово
+              Done
             </Button>
           </div>
         ) : (
@@ -113,7 +113,7 @@ export const InfoSkill = ({
                 type="button"
                 className={`${styles.navButton} ${styles.navPrev}`}
                 onClick={handlePrev}
-                aria-label="Предыдущее изображение"
+                aria-label="Previous image"
               >
                 <svg
                   width="16"
@@ -131,7 +131,7 @@ export const InfoSkill = ({
                 type="button"
                 className={`${styles.navButton} ${styles.navNext}`}
                 onClick={handleNext}
-                aria-label="Следующее изображение"
+                aria-label="Next image"
               >
                 <svg
                   width="16"
@@ -159,7 +159,7 @@ export const InfoSkill = ({
                   type="button"
                   className={styles.thumbButton}
                   onClick={() => setActiveIndex(realIndex)}
-                  aria-label={`Показать фото ${realIndex + 1}`}
+                  aria-label={`Show photo ${realIndex + 1}`}
                 >
                   <img src={imgSrc} alt="" className={styles.thumbImage} />
                   {isLastWithMore && (

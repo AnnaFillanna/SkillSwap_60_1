@@ -7,11 +7,13 @@
 ## Быстрый старт
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Открой [http://localhost:5173](http://localhost:5173)
+Открой адрес, который Vite напечатает в терминале (обычно http://localhost:5173). Терминал с сервером должен оставаться открытым.
+
+English setup and demo login: [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md).
 
 ---
 
@@ -55,7 +57,7 @@ public/
 
 ## Моки данных
 
-Файлы `public/db/skills.json` и `public/db/users.json` **пустые**.
+Файлы `public/db/skills.json` и `public/db/users.json` содержат демонстрационные данные на английском языке.
 
 Структура объектов описана в `src/shared/types/index.ts`.
 

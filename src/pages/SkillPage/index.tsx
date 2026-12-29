@@ -19,6 +19,7 @@ export default function SkillPage() {
 
   const isCreatedModalOpen = location.state?.skillCreated === true
   const [showNotification, setShowNotification] = useState(false)
+  const [requestError, setRequestError] = useState('')
 
   const handleCloseCreatedModal = () => {
     navigate(location.pathname + location.search + location.hash, {
@@ -29,26 +30,31 @@ export default function SkillPage() {
 
   const dispatch = useAppDispatch()
 
-  const skills = useAppSelector((state) => state.skills.items)
-  const { users, likedUsersIds } = useAppSelector((state) => state.user)
+  const { items: skills, isLoading: skillsLoading, error: skillsError } = useAppSelector((state) => state.skills)
+  const { users, likedUsersIds, isLoading: usersLoading, error: usersError } = useAppSelector((state) => state.user)
   const requestedIds = useMemo(() => new Set<string>(), [])
 
   const allExchangeProposal = useAppSelector((state) => state.user.exchangeProposal);
   const isAuth = !!useAppSelector(state=>state.user.authUser);
 
   useEffect(() => {
-    if (skills.length === 0) {
+    if (skills.length === 0 && !skillsLoading && !skillsError) {
       dispatch(getSkills())
     }
-    if (users.length === 0) {
+    if (users.length === 0 && !usersLoading && !usersError) {
       dispatch(fetchAllUsers())
     }
-  }, [dispatch, skills.length, users.length])
+  }, [dispatch, skills.length, users.length, skillsLoading, skillsError, usersLoading, usersError])
 
   const { skillsByAuthor } = useMemo(
     () => buildUserSkillsIndex(users as User[], skills as Skill[]),
     [users, skills],
   )
+
+  if (skillsError || usersError) return <p role="alert">{skillsError || usersError}</p>
+  if (skillsLoading || usersLoading || skills.length === 0 || users.length === 0) {
+    return <p role="status">Loading...</p>
+  }
 
   const skill = skills.find((item) => item.id === id)
   if (!skill) {
@@ -62,13 +68,18 @@ export default function SkillPage() {
 
    const hasExchangeProposal = !!allExchangeProposal.find((item) => item === author.id)
 
-  const handleProposeExchange = () => {
+  const handleProposeExchange = async () => {
     if(!isAuth) {
       navigate(ROUTES.REGISTER)
       return
     }
-    setShowNotification(true)
-    dispatch(addExchangeProposalAsync(id ?? ''))
+    setRequestError('')
+    try {
+      await dispatch(addExchangeProposalAsync(author.id)).unwrap()
+      setShowNotification(true)
+    } catch {
+      setRequestError('Could not send exchange request. Please try again.')
+    }
   }
 
   const authorCard = {
@@ -138,6 +149,7 @@ export default function SkillPage() {
 
   return (
     <HeaderFooter notification={showNotification}>
+      {requestError && <p role="alert">{requestError}</p>}
       <SkillPageUI
         key={skill.id}
         author={authorCard}
@@ -148,7 +160,7 @@ export default function SkillPage() {
           images: skill.imageUrl,
           onProposeExchange: handleProposeExchange,
           hasExchangeProposal,
-          textButton: hasExchangeProposal ? 'Обмен предложен' : 'Предложить обмен'
+          textButton: hasExchangeProposal ? 'Exchange requested' : 'Request an exchange'
         }}
         similarOffers={similarOffers}
         isFavorite={authorCard.isFavorite}
@@ -158,10 +170,10 @@ export default function SkillPage() {
         isOpen={isCreatedModalOpen}
         onClose={handleCloseCreatedModal}
         imageSrc="/images/svg/Done.svg"
-        title="Ваше предложение создано"
-        buttonText="Готово"
+        title="Your offer has been created"
+        buttonText="Done"
       >
-        Теперь вы можете предложить обмен
+        You can now request an exchange
       </ModalApproved>
     </HeaderFooter>
   )

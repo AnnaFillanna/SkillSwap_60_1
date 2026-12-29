@@ -23,16 +23,16 @@ export const CardDev = ({ avatar, name, role, about, githubUrl }: CardDevProps) 
         <CircleImage src={avatar} alt={name} size={80} />
         <div className={styles.info}>
           <h3 className={styles.name}>{name}</h3>
-          <p className={styles.role}>Роль в проекте: {role}</p>
+          <p className={styles.role}>Project role: {role}</p>
         </div>
       </div>
 
       <div className={styles.section}>
-        <span className={styles.label}>Обо мне:</span>
+        <span className={styles.label}>About me:</span>
         <p
           className={`${styles.about} ${!isExpanded ? styles.aboutClamped : ''}`}
           onClick={toggleAbout}
-          title={isExpanded ? 'Свернуть' : 'Нажмите, чтобы прочитать полностью'}
+          title={isExpanded ? 'Collapse' : 'Read more'}
         >
           {about}
         </p>
@@ -40,7 +40,7 @@ export const CardDev = ({ avatar, name, role, about, githubUrl }: CardDevProps) 
 
       {githubUrl && (
         <div className={styles.section}>
-          <span className={styles.label}>Связаться со мной:</span>
+          <span className={styles.label}>Contact me:</span>
           <a
             href={githubUrl}
             target="_blank"

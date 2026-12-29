@@ -10,9 +10,9 @@ export function NotificationUI({ messages }: NotificationUIProps) {
       {messages.map((message, index) => (
         <ModalNotification
           key={index}
-          title={`Вы предложили обмен ${message}`}
-          subtitle="Вы предложили обмен"
-          date="вчера"
+          title={`You requested an exchange with ${message}`}
+          subtitle="You requested an exchange with"
+          date="yesterday"
           hasButton={false}
         />
       ))}

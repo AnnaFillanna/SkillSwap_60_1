@@ -21,7 +21,7 @@ export const getSkills = createAsyncThunk('skills/getSkills', async (_, { reject
   try {
     return await fetchSkills()
   } catch (error) {
-    return rejectWithValue(error instanceof Error ? error.message : 'Ошибка загрузки навыков')
+    return rejectWithValue(error instanceof Error ? error.message : 'Could not load skills')
   }
 })
 
@@ -32,11 +32,11 @@ export const getSkillById = createAsyncThunk(
     try {
       const skill = await fetchSkillById(id)
       if (!skill) {
-        return rejectWithValue('Навык не найден')
+        return rejectWithValue('Skill not found')
       }
       return skill
     } catch (error) {
-      return rejectWithValue(error instanceof Error ? error.message : 'Ошибка загрузки навыка')
+      return rejectWithValue(error instanceof Error ? error.message : 'Could not load this skill')
     }
   },
 )
@@ -50,7 +50,7 @@ export const addSkillAsync = createAsyncThunk(
       saveSkill(skill)
       return skill
     } catch (error) {
-      return rejectWithValue(error instanceof Error ? error.message : 'Ошибка добавления навыка')
+      return rejectWithValue(error instanceof Error ? error.message : 'Could not add skill')
     }
   },
 )
@@ -71,7 +71,7 @@ const skillsSlice = createSlice({
       })
       .addCase(getSkills.rejected, (state, action) => {
         state.isLoading = false
-        state.error = (action.payload as string) || 'Неизвестная ошибка'
+        state.error = (action.payload as string) || 'An unexpected error occurred'
       })
       .addCase(getSkillById.pending, (state) => {
         state.isLoading = true
@@ -83,7 +83,7 @@ const skillsSlice = createSlice({
       })
       .addCase(getSkillById.rejected, (state, action) => {
         state.isLoading = false
-        state.error = (action.payload as string) || 'Неизвестная ошибка'
+        state.error = (action.payload as string) || 'An unexpected error occurred'
       })
       .addCase(addSkillAsync.pending, (state) => {
         state.isLoading = true
@@ -94,7 +94,7 @@ const skillsSlice = createSlice({
         state.isLoading = false
       })
       .addCase(addSkillAsync.rejected, (state, action) => {
-        state.error = (action.payload as string) || 'Неизвестная ошибка'
+        state.error = (action.payload as string) || 'An unexpected error occurred'
         state.isLoading = false
       })
   },

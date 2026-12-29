@@ -5,7 +5,12 @@ const STORAGE_KEY = 'skillswap_created_users'
 const AUTH_KEY = 'skillswap_auth_user'
 
 function getCreatedUsers(): User[] {
-  return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
+  try {
+    const value = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
+    return Array.isArray(value) ? value : []
+  } catch {
+    return []
+  }
 }
 
 export function saveUser(user: Partial<User>): void {
@@ -22,7 +27,7 @@ export async function fetchUsers(): Promise<User[]> {
 
   const users: User[] = await response.json()
 
-  return [...users, ...getCreatedUsers()]
+  return [...new Map([...users, ...getCreatedUsers()].map((user) => [user.id, user])).values()]
 }
 
 export async function fetchUserById(id: string): Promise<User | undefined> {
@@ -30,12 +35,8 @@ export async function fetchUserById(id: string): Promise<User | undefined> {
   return users.find((user) => user.id === id)
 }
 
-function saveCreatedUsers(users: User[]): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(users))
-}
-
 function checkSuccess<T>(data: T, success: boolean): T {
-  if (!success) throw new Error('Операция не выполнена')
+  if (!success) throw new Error('Operation failed')
   return data
 }
 
@@ -48,7 +49,7 @@ export async function loginUserApi(email: string, password: string): Promise<Aut
   )
 
   if (!user) {
-    throw new Error('Email или пароль введён неверно')
+    throw new Error('Incorrect email or password')
   }
 
   const authUser: AuthUser = {
@@ -72,7 +73,7 @@ export async function registerUserApi(
   const createdAt = new Date().toISOString()
 
   const newUser: Partial<User> = {
-    id: profile.id,
+    id: profile.id ?? crypto.randomUUID(),
     name: profile.name ?? '',
     email,
     password,
@@ -84,6 +85,7 @@ export async function registerUserApi(
     likesCount: 0,
     likedUserIds: [],
     learn: profile.learn ?? [],
+    exchangeProposal: [],
     createdAt,
   }
 
@@ -114,62 +116,34 @@ export async function logoutApi(): Promise<void> {
 export async function toggleLikedUserApi(userId: string): Promise<string[]> {
   const authUser = await getUserApi()
   if (!authUser) {
-    throw new Error('Пользователь не авторизован')
+    throw new Error('Please log in to continue')
   }
 
-  const localUsers = getCreatedUsers()
-  const localIndex = localUsers.findIndex((u) => u.id === authUser.id)
-
-  if (localIndex !== -1) {
-    const me = localUsers[localIndex]
-    const likedUserIds = me.likedUserIds ?? []
-
-    const newLikedUserIds = likedUserIds.includes(userId)
-      ? likedUserIds.filter((id) => id !== userId)
-      : [...likedUserIds, userId]
-
-    localUsers[localIndex] = { ...me, likedUserIds: newLikedUserIds }
-    saveCreatedUsers(localUsers)
-
-    return newLikedUserIds
-  }
-
-  const dbUsers = await fetchUsers()
-  const dbIndex = dbUsers.findIndex((u) => u.id === authUser.id)
-
-  if (dbIndex === -1) {
-    throw new Error('Пользователь не найден')
-  }
-
-  const me = dbUsers[dbIndex]
+  const me = await fetchUserById(authUser.id)
+  if (!me) throw new Error('User not found')
   const likedUserIds = me.likedUserIds ?? []
-
-  const newLikedUserIds = likedUserIds.includes(userId)
+  const updated = likedUserIds.includes(userId)
     ? likedUserIds.filter((id) => id !== userId)
     : [...likedUserIds, userId]
-
-  dbUsers[dbIndex] = { ...me, likedUserIds: newLikedUserIds }
-  saveCreatedUsers([{ ...me, likedUserIds: newLikedUserIds }])
-
-  return newLikedUserIds
+  saveUser({ ...me, likedUserIds: updated })
+  return updated
 }
 
 export async function updateUserApi(updates: Partial<User>): Promise<User> {
   const authUser = await getUserApi()
   if (!authUser) {
-    throw new Error('Пользователь не авторизован')
+    throw new Error('Please log in to continue')
   }
 
-  const users = getCreatedUsers()
-  const index = users.findIndex((u) => u.id === authUser.id)
-
-  if (index === -1) {
-    throw new Error('Пользователь не найден')
+  const user = await fetchUserById(authUser.id)
+  if (!user) throw new Error('User not found')
+  const email = updates.email?.trim().toLowerCase() ?? user.email
+  const allUsers = await fetchUsers()
+  if (allUsers.some((item) => item.id !== user.id && item.email.toLowerCase() === email)) {
+    throw new Error('This email is already in use')
   }
-
-  const updatedUser = { ...users[index], ...updates }
-  users[index] = updatedUser
-  saveCreatedUsers(users)
+  const updatedUser = { ...user, ...updates, id: user.id, email, password: updates.password || user.password }
+  saveUser(updatedUser)
 
   const updatedAuthUser: AuthUser = {
     ...authUser,
@@ -184,26 +158,14 @@ export async function updateUserApi(updates: Partial<User>): Promise<User> {
 export async function addExchangeProposalApi(proposal: string): Promise<string[]> {
   const authUser = await getUserApi()
   if (!authUser) {
-    throw new Error('Пользователь не авторизован')
+    throw new Error('Please log in to continue')
   }
 
-  const users = getCreatedUsers()
-  const index = users.findIndex((u) => u.id === authUser.id)
-
-  if (index === -1) {
-    throw new Error('Пользователь не найден')
-  }
-
-  const me = users[index]
+  const me = await fetchUserById(authUser.id)
+  if (!me) throw new Error('User not found')
   const existing = me.exchangeProposal ?? []
-
-  if (existing.includes(proposal)) {
-    return existing
-  }
-
+  if (existing.includes(proposal)) return existing
   const updated = [...existing, proposal]
-  users[index] = { ...me, exchangeProposal: updated }
-  saveCreatedUsers(users)
-
+  saveUser({ ...me, exchangeProposal: updated })
   return updated
 }

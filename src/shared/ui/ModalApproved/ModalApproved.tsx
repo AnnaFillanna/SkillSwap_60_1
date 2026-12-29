@@ -20,7 +20,7 @@ export const ModalApproved = ({
   title,
   children,
   alt = '',
-  buttonText = 'Готово',
+  buttonText = 'Done',
 }: ModalApprovedProps) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose}>

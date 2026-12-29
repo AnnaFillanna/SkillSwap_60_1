@@ -121,10 +121,7 @@
 .calendarModal.calendarModal[role='dialog'] {
   position: fixed;
   position-anchor: --register-birth-date;
-  top: calc(anchor(bottom) + 4px);
-  right: auto;
-  bottom: auto;
-  left: anchor(left);
+  inset: calc(anchor(bottom) + 4px) auto auto anchor(left);
   margin: 0;
   padding: 0;
   max-height: 90dvh;

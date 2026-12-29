@@ -19,31 +19,31 @@ export const Footer = ({
           <p className={styles.copyright}>SkillSwap — 2026</p>
         </div>
 
-        <nav className={styles.navColumns} aria-label="Навигация в подвале">
+        <nav className={styles.navColumns} aria-label="Footer navigation">
           <ul className={styles.column}>
             <li>
-              <NavMenu text="О проекте" to={project} />
+              <NavMenu text="About" to={project} />
             </li>
             <li>
-              <NavMenu text="Все навыки" to={allSkills} />
+              <NavMenu text="All skills" to={allSkills} />
             </li>
           </ul>
 
           <ul className={styles.column}>
             <li>
-              <NavMenu text="Контакты" to="#" />
+              <NavMenu text="Contact" to="#" />
             </li>
             <li>
-              <NavMenu text="Блог" to="#" />
+              <NavMenu text="Blog" to="#" />
             </li>
           </ul>
 
           <ul className={styles.column}>
             <li>
-              <NavMenu text="Политика конфиденциальности" to="#" />
+              <NavMenu text="Privacy policy" to="#" />
             </li>
             <li>
-              <NavMenu text="Пользовательское соглашение" to="#" />
+              <NavMenu text="Terms of use" to="#" />
             </li>
           </ul>
         </nav>

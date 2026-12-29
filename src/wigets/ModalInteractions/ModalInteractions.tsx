@@ -18,18 +18,18 @@ export const ModalInteractions = ({ onProfileClick, onLogout }:ModalInteractions
             className={styles.menuItem}
             onClick={onProfileClick}
           >
-            Личный кабинет
+            My profile
           </Button>
 
           <Button
             variant="ghost"
             fullWidth
-            icon={<img src={icon} alt="Выход" />}
+            icon={<img src={icon} alt="Log out" />}
             iconPosition="right"
             className={styles.menuItem}
             onClick={onLogout}
           >
-            Выйти из аккаунта
+            Log out
           </Button>
         </div>
     )

@@ -34,7 +34,7 @@ export const ProfileButtons = ({
       <Button
         variant="ghost"
         fullWidth
-        icon={<img src={iconInbox} alt="Конверт" />}
+        icon={<img src={iconInbox} alt="Envelope" />}
         className={
           selectedId === 'requests'
             ? `${styles.menuItem} ${styles.menuItemActive}`
@@ -42,13 +42,13 @@ export const ProfileButtons = ({
         }
         onClick={() => handleClick('requests', onRequestsClick)}
       >
-        Заявки
+        Requests
       </Button>
 
       <Button
         variant="ghost"
         fullWidth
-        icon={<img src={iconExchange} alt="Сообщение" />}
+        icon={<img src={iconExchange} alt="Message" />}
         className={
           selectedId === 'exchanges'
             ? `${styles.menuItem} ${styles.menuItemActive}`
@@ -56,13 +56,13 @@ export const ProfileButtons = ({
         }
         onClick={() => handleClick('exchanges', onExchangesClick)}
       >
-        Мои обмены
+        My exchanges
       </Button>
 
       <Button
         variant="ghost"
         fullWidth
-        icon={<img src={iconHeart} alt="Сердце" />}
+        icon={<img src={iconHeart} alt="Heart" />}
         className={
           selectedId === 'favorites'
             ? `${styles.menuItem} ${styles.menuItemActive}`
@@ -70,13 +70,13 @@ export const ProfileButtons = ({
         }
         onClick={() => handleClick('favorites', onFavoritesClick)}
       >
-        Избранное
+        Favorites
       </Button>
 
       <Button
         variant="ghost"
         fullWidth
-        icon={<img src={iconBulb} className={styles.image} alt="Лампа" />}
+        icon={<img src={iconBulb} className={styles.image} alt="Light bulb" />}
         className={
           selectedId === 'skills'
             ? `${styles.menuItem} ${styles.menuItemActive}`
@@ -84,13 +84,13 @@ export const ProfileButtons = ({
         }
         onClick={() => handleClick('skills', onSkillsClick)}
       >
-        Мои навыки
+        My skills
       </Button>
 
       <Button
         variant="ghost"
         fullWidth
-        icon={<img src={iconUser} alt="Профиль" />}
+        icon={<img src={iconUser} alt="Profile" />}
         className={
           selectedId === 'profile'
             ? `${styles.menuItem} ${styles.menuItemActive}`
@@ -98,7 +98,7 @@ export const ProfileButtons = ({
         }
         onClick={() => handleClick('profile', onProfileClick)}
       >
-        Личные данные
+        Personal details
       </Button>
     </nav>
   )

@@ -8,6 +8,7 @@ export interface UserState {
   currentUser: User | null
   authUser: AuthUser | null
   users: User[]
+  isAuthInitialized: boolean
   isAuth: boolean
   isLoading: boolean
   error: string | null
@@ -20,6 +21,7 @@ const initialState: UserState = {
   currentUser: null,
   authUser: null,
   users: [],
+  isAuthInitialized: false,
   isAuth: false,
   isLoading: false,
   error: null,
@@ -35,12 +37,12 @@ export const fetchUser = createAsyncThunk(
     try {
       const user = await fetchUserById(id)
       if (!user) {
-        return rejectWithValue('Пользователь не найден')
+        return rejectWithValue('User not found')
       }
       return user
     } catch (error) {
       return rejectWithValue(
-        error instanceof Error ? error.message : 'Ошибка загрузки пользователя',
+        error instanceof Error ? error.message : 'Could not load user',
       )
     }
   },
@@ -54,7 +56,7 @@ export const fetchAllUsers = createAsyncThunk(
       return await fetchUsers()
     } catch (error) {
       return rejectWithValue(
-        error instanceof Error ? error.message : 'Ошибка загрузки списка пользователей',
+        error instanceof Error ? error.message : 'Could not load users',
       )
     }
   },
@@ -70,11 +72,11 @@ export const restoreAuth = createAsyncThunk(
       if (user) {
         return { authUser, user }
       } else {
-        return rejectWithValue('Ошибка входа')
+        return rejectWithValue('Could not log in')
       }
-    } catch (error) {
+    } catch {
       localStorage.removeItem(STORAGE_KEY)
-      return rejectWithValue('Ошибка восстановления сессии')
+      return rejectWithValue('Could not restore your session')
     }
   },
 )
@@ -88,10 +90,10 @@ export const loginAsync = createAsyncThunk(
       if (user) {
         return { authUser, user }
       } else {
-        return rejectWithValue('Ошибка входа')
+        return rejectWithValue('Could not log in')
       }
     } catch (error) {
-      return rejectWithValue(error instanceof Error ? error.message : 'Ошибка входа')
+      return rejectWithValue(error instanceof Error ? error.message : 'Could not log in')
     }
   },
 )
@@ -105,10 +107,10 @@ export const registerAsync = createAsyncThunk(
       if (user) {
         return { authUser, user }
       } else {
-        return rejectWithValue('Ошибка входа')
+        return rejectWithValue('Could not log in')
       }
     } catch (error) {
-      return rejectWithValue(error instanceof Error ? error.message : 'Ошибка регистрации')
+      return rejectWithValue(error instanceof Error ? error.message : 'Could not sign up')
     }
   },
 )
@@ -119,8 +121,8 @@ export const toggleLikedUserAsync = createAsyncThunk(
     try {
       const likedUsersIds = await toggleLikedUserApi(userId)
       return likedUsersIds
-    } catch (error) {
-      return rejectWithValue('Ошибка обновления лайков')
+    } catch {
+      return rejectWithValue('Could not update favorites')
     }
   },
 )
@@ -132,7 +134,7 @@ export const addExchangeProposalAsync = createAsyncThunk(
       const updated = await addExchangeProposalApi(proposal)
       return updated
     } catch (error) {
-      return rejectWithValue(error instanceof Error ? error.message : 'Ошибка добавления предложения')
+      return rejectWithValue(error instanceof Error ? error.message : 'Could not send exchange request')
     }
   },
 )
@@ -143,8 +145,8 @@ export const logoutAsync = createAsyncThunk(
     try {
       await logoutApi()
       return true
-    } catch (error) {
-      return rejectWithValue('Ошибка выхода')
+    } catch {
+      return rejectWithValue('Could not log out')
     }
   },
 )
@@ -156,7 +158,7 @@ export const updateUserAsync = createAsyncThunk(
       const updatedUser = await updateUserApi(data)
       return updatedUser
     } catch (error) {
-      return rejectWithValue(error instanceof Error ? error.message : 'Ошибка обновления профиля')
+      return rejectWithValue(error instanceof Error ? error.message : 'Could not update profile')
     }
   },
 )
@@ -177,7 +179,7 @@ const userSlice = createSlice({
       })
       .addCase(fetchUser.rejected, (state, action) => {
         state.isLoading = false
-        state.error = (action.payload as string) || 'Неизвестная ошибка'
+        state.error = (action.payload as string) || 'An unexpected error occurred'
       })
       .addCase(fetchAllUsers.pending, (state) => {
         state.isLoading = true
@@ -189,13 +191,14 @@ const userSlice = createSlice({
       })
       .addCase(fetchAllUsers.rejected, (state, action) => {
         state.isLoading = false
-        state.error = (action.payload as string) || 'Неизвестная ошибка'
+        state.error = (action.payload as string) || 'An unexpected error occurred'
       })
       .addCase(restoreAuth.pending, (state) => {
         state.isLoading = true
         state.error = null
       })
       .addCase(restoreAuth.fulfilled, (state, action) => {
+        state.isAuthInitialized = true
         state.authUser = action.payload?.authUser ?? null
         state.isLoading = false
         if (action.payload?.authUser) {
@@ -206,11 +209,16 @@ const userSlice = createSlice({
         } else {
           state.isAuth = false
           state.currentUser =  null
+          state.exchangeProposal = []
           state.likedUsersIds = []
         }
         
       })
       .addCase(restoreAuth.rejected, (state) => {
+        state.isAuthInitialized = true
+        state.isLoading = false
+        state.exchangeProposal = []
+        state.likedUsersIds = []
         state.authUser = null
         state.isAuth = false
         state.currentUser = null
@@ -221,6 +229,9 @@ const userSlice = createSlice({
         state.error = null
       })
       .addCase(loginAsync.fulfilled, (state, action) => {
+        state.isLoading = false
+        state.isAuthInitialized = true
+        state.exchangeProposal = action.payload.user.exchangeProposal ?? []
         const { authUser, user } = action.payload
         state.authUser = authUser
         state.currentUser = user
@@ -231,7 +242,7 @@ const userSlice = createSlice({
       })
       .addCase(loginAsync.rejected, (state, action) => {
         state.isLoading = false
-        state.error = (action.payload as string) || 'Ошибка входа'
+        state.error = (action.payload as string) || 'Could not log in'
       })
 
       .addCase(registerAsync.pending, (state) => {
@@ -239,6 +250,9 @@ const userSlice = createSlice({
         state.error = null
       })
       .addCase(registerAsync.fulfilled, (state, action) => {
+        state.isLoading = false
+        state.isAuthInitialized = true
+        state.exchangeProposal = action.payload.user.exchangeProposal ?? []
         const { authUser, user } = action.payload
         state.authUser = authUser
         state.currentUser = user
@@ -249,7 +263,7 @@ const userSlice = createSlice({
       })
       .addCase(registerAsync.rejected, (state, action) => {
         state.isLoading = false
-        state.error = (action.payload as string) || 'Ошибка регистрации'
+        state.error = (action.payload as string) || 'Could not sign up'
       })
 
       .addCase(toggleLikedUserAsync.pending, (state) => {
@@ -257,10 +271,13 @@ const userSlice = createSlice({
         state.error = null
       })
       .addCase(toggleLikedUserAsync.fulfilled, (state, action) => {
+        state.isLoading = false
+        if (state.currentUser) state.currentUser.likedUserIds = action.payload
         state.likedUsersIds = action.payload
       })
       .addCase(toggleLikedUserAsync.rejected, (state, action) => {
-        state.error = (action.payload as string) || 'Ошибка обновления избранного'
+        state.isLoading = false
+        state.error = (action.payload as string) || 'Could not update favorites'
       })
 
       .addCase(logoutAsync.pending, (state) => {
@@ -270,13 +287,31 @@ const userSlice = createSlice({
         state.authUser = null
         state.currentUser = null
         state.isAuth = false
+        state.exchangeProposal = []
         state.likedUsersIds = []
         state.isLoading = false
         state.error = null
       })
       .addCase(logoutAsync.rejected, (state, action) => {
         state.isLoading = false
-        state.error = (action.payload as string) || 'Ошибка выхода'
+        state.error = (action.payload as string) || 'Could not log out'
+      })
+      .addCase(updateUserAsync.pending, (state) => {
+        state.isLoading = true
+        state.error = null
+      })
+      .addCase(updateUserAsync.fulfilled, (state, action) => {
+        state.isLoading = false
+        state.currentUser = action.payload
+        if (state.authUser) {
+          state.authUser.name = action.payload.name
+          state.authUser.email = action.payload.email
+        }
+        state.users = state.users.map((user) => user.id === action.payload.id ? action.payload : user)
+      })
+      .addCase(updateUserAsync.rejected, (state, action) => {
+        state.isLoading = false
+        state.error = (action.payload as string) || 'Could not update profile'
       })
       .addCase(addExchangeProposalAsync.pending, (state) => {
         state.isLoading = true
@@ -291,7 +326,7 @@ const userSlice = createSlice({
       })
       .addCase(addExchangeProposalAsync.rejected, (state, action) => {
         state.isLoading = false
-        state.error = (action.payload as string) || 'Ошибка добавления предложения'
+        state.error = (action.payload as string) || 'Could not send exchange request'
       })
   },
 })

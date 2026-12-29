@@ -1,10 +1,12 @@
 [
   {
     "id": "1",
-    "title": "Английский для начинающих",
-    "description": "Помогу освоить базовую грамматику и разговорный английский.",
-    "category": "Иностранные языки",
-    "tags": ["Английский"],
+    "title": "English for beginners",
+    "description": "I can help you learn basic grammar and conversational English.",
+    "category": "Foreign languages",
+    "tags": [
+      "English"
+    ],
     "imageUrl": [
       "/images/skills/english.jpg",
       "/images/skills/english-2.jpg",
@@ -18,10 +20,12 @@
   },
   {
     "id": "2",
-    "title": "Основы фотографии",
-    "description": "Научу работать со светом, композицией и настройками камеры.",
-    "category": "Творчество и искусство",
-    "tags": ["Фотография"],
+    "title": "Photography basics",
+    "description": "I can teach you about lighting, composition and camera settings.",
+    "category": "Creativity and art",
+    "tags": [
+      "Photography"
+    ],
     "imageUrl": [
       "/images/skills/photography.jpg",
       "/images/skills/photography-2.jpg",
@@ -34,54 +38,72 @@
   },
   {
     "id": "3",
-    "title": "Немецкий язык",
-    "description": "Хочу научиться свободно общаться на немецком языке.",
-    "category": "Иностранные языки",
-    "tags": ["Немецкий"],
-    "imageUrl": ["/images/skills/german.jpg"],
+    "title": "German language",
+    "description": "I want to learn to speak German fluently.",
+    "category": "Foreign languages",
+    "tags": [
+      "German"
+    ],
+    "imageUrl": [
+      "/images/skills/german.jpg"
+    ],
     "authorId": "3",
     "type": "teach",
     "createdAt": "2026-12-06T12:00:00Z"
   },
   {
     "id": "4",
-    "title": "Управление временем",
-    "description": "Научу планировать задачи и эффективно распределять время.",
-    "category": "Бизнес и карьера",
-    "tags": ["Тайм-менеджмент"],
-    "imageUrl": ["/images/skills/time-management.jpg"],
+    "title": "Time management",
+    "description": "I can teach you to plan tasks and manage your time effectively.",
+    "category": "Business and career",
+    "tags": [
+      "Time management"
+    ],
+    "imageUrl": [
+      "/images/skills/time-management.jpg"
+    ],
     "authorId": "4",
     "type": "teach",
     "createdAt": "2026-12-06T13:00:00Z"
   },
   {
     "id": "5",
-    "title": "Домашняя кулинария",
-    "description": "Поделюсь простыми рецептами вкусных домашних блюд.",
-    "category": "Дом и уют",
-    "tags": ["Приготовление еды"],
-    "imageUrl": ["/images/skills/cooking.jpg"],
+    "title": "Home cooking",
+    "description": "I can share simple recipes for delicious home-cooked meals.",
+    "category": "Home and living",
+    "tags": [
+      "Cooking"
+    ],
+    "imageUrl": [
+      "/images/skills/cooking.jpg"
+    ],
     "authorId": "5",
     "type": "teach",
     "createdAt": "2026-12-06T14:00:00Z"
   },
   {
     "id": "6",
-    "title": "Основы маркетинга",
-    "description": "Хочу разобраться в продвижении товаров и услуг.",
-    "category": "Бизнес и карьера",
-    "tags": ["Маркетинг и реклама"],
-    "imageUrl": ["/images/skills/marketing.jpg"],
+    "title": "Marketing basics",
+    "description": "I want to learn how to promote products and services.",
+    "category": "Business and career",
+    "tags": [
+      "Marketing and advertising"
+    ],
+    "imageUrl": [
+      "/images/skills/marketing.jpg"
+    ],
     "authorId": "6",
     "type": "teach",
     "createdAt": "2026-12-06T15:00:00Z"
   },
   {
     "id": "7",
-    "title": "Йога для начинающих",
-    "description": "Познакомлю с базовыми упражнениями йоги и дыхательными практиками.",
-    "category": "Здоровье и лайфстайл",
-    "tags": ["Йога и медитация"],
+    "title": "Yoga for beginners",
+    "description": "I can introduce you to basic yoga exercises and breathing techniques.",
+    "category": "Health and lifestyle",
+    "tags": [
+      "Yoga and meditation"
+    ],
     "imageUrl": [
       "/images/skills/yoga.jpg",
       "/images/skills/yoga-2.jpg",
@@ -94,88 +116,120 @@
   },
   {
     "id": "8",
-    "title": "Монтаж видео",
-    "description": "Хочу научиться редактировать видео и создавать красивые ролики.",
-    "category": "Творчество и искусство",
-    "tags": ["Видеомонтаж"],
-    "imageUrl": ["/images/skills/video-editing.jpg"],
+    "title": "Video editing",
+    "description": "I want to learn to edit videos and create beautiful clips.",
+    "category": "Creativity and art",
+    "tags": [
+      "Video editing"
+    ],
+    "imageUrl": [
+      "/images/skills/video-editing.jpg"
+    ],
     "authorId": "8",
     "type": "teach",
     "createdAt": "2026-12-07T11:00:00Z"
   },
   {
     "id": "9",
-    "title": "Эффективное обучение",
-    "description": "Расскажу о методах запоминания информации и организации обучения.",
-    "category": "Образование и развитие",
-    "tags": ["Навыки обучения"],
-    "imageUrl": ["/images/skills/learning.jpg"],
+    "title": "Effective learning",
+    "description": "I can share techniques for remembering information and organizing your studies.",
+    "category": "Education and development",
+    "tags": [
+      "Learning skills"
+    ],
+    "imageUrl": [
+      "/images/skills/learning.jpg"
+    ],
     "authorId": "9",
     "type": "teach",
     "createdAt": "2026-12-07T12:00:00Z"
   },
   {
     "id": "10",
-    "title": "Уход за комнатными растениями",
-    "description": "Хочу научиться правильно ухаживать за домашними растениями.",
-    "category": "Дом и уют",
-    "tags": ["Домашние растения"],
-    "imageUrl": ["/images/skills/plants.jpg"],
+    "title": "Houseplant care",
+    "description": "I want to learn how to care for houseplants.",
+    "category": "Home and living",
+    "tags": [
+      "Houseplants"
+    ],
+    "imageUrl": [
+      "/images/skills/plants.jpg"
+    ],
     "authorId": "10",
     "type": "teach",
     "createdAt": "2026-12-07T13:00:00Z"
   },
   {
     "id": "11",
-    "title": "Уроки Японского языка",
-    "description": "Научу наконец понимать этит непонятные символы.",
-    "category": "Иностранные языки",
-    "tags": ["Японский"],
-    "imageUrl": ["/images/skills/japanese.jpg"],
+    "title": "Japanese lessons",
+    "description": "I can help you understand Japanese characters.",
+    "category": "Foreign languages",
+    "tags": [
+      "Japanese"
+    ],
+    "imageUrl": [
+      "/images/skills/japanese.jpg"
+    ],
     "authorId": "11",
     "type": "teach",
     "createdAt": "2026-12-06T11:00:00Z"
   },
   {
     "id": "12",
-    "title": "Продвинутые курсы фотографа",
-    "description": "Научу работать со светом, композицией и настройками камеры.",
-    "category": "Творчество и искусство",
-    "tags": ["Фотография"],
-    "imageUrl": ["/images/skills/photography.jpg"],
+    "title": "Advanced photography",
+    "description": "I can teach you about lighting, composition and camera settings.",
+    "category": "Creativity and art",
+    "tags": [
+      "Photography"
+    ],
+    "imageUrl": [
+      "/images/skills/photography.jpg"
+    ],
     "authorId": "12",
     "type": "teach",
     "createdAt": "2026-12-06T11:00:00Z"
   },
   {
     "id": "13",
-    "title": "Эффективное обучение на удалёнке",
-    "description": "Расскажу о методах запоминания информации и организации обучения, когда вы дома.",
-    "category": "Образование и развитие",
-    "tags": ["Навыки обучения"],
-    "imageUrl": ["/images/skills/learning.jpg"],
+    "title": "Effective remote learning",
+    "description": "I can share memory techniques and ways to organize your studies at home.",
+    "category": "Education and development",
+    "tags": [
+      "Learning skills"
+    ],
+    "imageUrl": [
+      "/images/skills/learning.jpg"
+    ],
     "authorId": "13",
     "type": "teach",
     "createdAt": "2026-12-07T12:00:00Z"
   },
   {
     "id": "14",
-    "title": "Поднятие личностных качеств",
-    "description": "Расскажу как сделать, чтобы все слушали вас.",
-    "category": "Образование и развитие",
-    "tags": ["Личностное развитие"],
-    "imageUrl": ["/images/skills/english-3.jpg"],
+    "title": "Personal development",
+    "description": "I can share ways to communicate confidently and get your voice heard.",
+    "category": "Education and development",
+    "tags": [
+      "Personal development"
+    ],
+    "imageUrl": [
+      "/images/skills/english-3.jpg"
+    ],
     "authorId": "14",
     "type": "teach",
     "createdAt": "2026-12-07T12:00:00Z"
   },
   {
     "id": "15",
-    "title": "Немного о здоровой еде",
-    "description": "Хочу понять как правильно питаться.",
-    "category": "Здоровье и лайфстайл",
-    "tags": ["Питание и ЗОЖ"],
-    "imageUrl": ["/images/skills/cooking.jpg"],
+    "title": "Healthy eating",
+    "description": "I want to understand how to eat well.",
+    "category": "Health and lifestyle",
+    "tags": [
+      "Nutrition and healthy living"
+    ],
+    "imageUrl": [
+      "/images/skills/cooking.jpg"
+    ],
     "authorId": "15",
     "type": "teach",
     "createdAt": "2026-12-06T11:00:00Z"

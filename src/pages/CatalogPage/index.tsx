@@ -43,17 +43,17 @@ export default function CatalogPage() {
 
   const { users, isAuth, authUser, currentUser, likedUsersIds, isLoading, error } =
     useAppSelector((state) => state.user)
-  const { items: skills } = useAppSelector((state) => state.skills)
+  const { items: skills, isLoading: skillsLoading, error: skillsError } = useAppSelector((state) => state.skills)
   const requestedIds = useMemo(() => new Set<string>(), [])
 
   useEffect(() => {
     if (users.length === 0 && !isLoading && !error) {
       dispatch(fetchAllUsers())
     }
-    if (skills.length === 0) {
+    if (skills.length === 0 && !skillsLoading && !skillsError) {
       dispatch(getSkills())
     }
-  }, [dispatch, users.length, skills.length, isLoading, error])
+  }, [dispatch, users.length, skills.length, isLoading, error, skillsLoading, skillsError])
 
   const { skillsByAuthor, skillToUserId } = useMemo(
     () => buildUserSkillsIndex(users as User[], skills as Skill[]),
@@ -82,10 +82,10 @@ export default function CatalogPage() {
         skillsByAuthor,
         isFavorite: likedUsersIds.includes(user.id),
         isExchangeRequested: requestedIds.has(user.id),
-        onFavoriteClick: () => dispatch(toggleLikedUserAsync(user.id)),
+        onFavoriteClick: () => isAuth ? dispatch(toggleLikedUserAsync(user.id)) : navigate(ROUTES.LOGIN),
         onDetailsClick: (primarySkillId) => handleOpenSkill(primarySkillId),
       }),
-    [skillsByAuthor, likedUsersIds, requestedIds, dispatch, handleOpenSkill],
+    [skillsByAuthor, likedUsersIds, requestedIds, dispatch, handleOpenSkill, isAuth, navigate],
   )
 
   const allCardItems = useMemo(
@@ -169,21 +169,21 @@ export default function CatalogPage() {
     if (showAllMode) {
       list.push({
         id: 'show-all',
-        label: showAllMode === 'popular' ? 'Популярное' : 'Новое',
+        label: showAllMode === 'popular' ? 'Popular' : 'New',
         onRemove: () => setShowAllMode(null),
       })
     }
     if (normalizedQuery) {
       list.push({
         id: 'search',
-        label: `Поиск: ${searchQuery.trim()}`,
+        label: `Search: ${searchQuery.trim()}`,
         onRemove: () => setSearchQuery(''),
       })
     }
     if (filters.mode !== 'all') {
       list.push({
         id: 'mode',
-        label: filters.mode === 'wantToLearn' ? 'Хочу научиться' : 'Могу научить',
+        label: filters.mode === 'wantToLearn' ? 'I want to learn' : 'I can teach',
         onRemove: () => setFilters((prev) => ({ ...prev, mode: 'all' })),
       })
     }
@@ -259,6 +259,8 @@ export default function CatalogPage() {
       searchValue={searchQuery}
       onSearchChange={setSearchQuery}
     >
+      {(error || skillsError) && <p role="alert">{error || skillsError}</p>}
+      {(isLoading || skillsLoading) && <p role="status">Loading...</p>}
       <CatalogPageUI
         popularUsers={popularUsers}
         newUsers={newUsers}
@@ -279,7 +281,7 @@ export default function CatalogPage() {
             ? {
                 users: filteredItems,
                 activeFilters,
-                sortLabel: sortByNew ? 'Сначала новые' : 'Сначала популярные',
+                sortLabel: sortByNew ? 'Newest first' : 'Most popular first',
                 onSortClick: () => setSortByNew((prev) => !prev),
               }
             : undefined
@@ -289,7 +291,7 @@ export default function CatalogPage() {
       {!hasActiveFilters && visibleCount < allCardItems.length && (
         <div ref={loadMoreRef} aria-hidden="true" style={{ height: 1 }} />
       )}
-      {isLoadingMore && <p style={{ textAlign: 'center' }}>Загрузка...</p>}
+      {isLoadingMore && <p style={{ textAlign: 'center' }}>Loading...</p>}
     </HeaderFooter>
   )
 }

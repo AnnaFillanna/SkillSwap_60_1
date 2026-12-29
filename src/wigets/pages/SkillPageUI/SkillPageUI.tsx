@@ -39,7 +39,7 @@ export const SkillPageUI = ({
               className={styles.iconButton}
               onClick={onToggleFavorite}
               aria-pressed={isFavorite}
-              aria-label={isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'}
+              aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
             >
               <svg
                 width="24"
@@ -57,7 +57,7 @@ export const SkillPageUI = ({
               type="button"
               className={styles.iconButton}
               onClick={onShare}
-              aria-label="Поделиться"
+              aria-label="Share"
             >
               <svg
                 width="24"
@@ -80,7 +80,7 @@ export const SkillPageUI = ({
               type="button"
               className={styles.iconButton}
               onClick={onMoreClick}
-              aria-label="Дополнительные действия"
+              aria-label="More actions"
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="#253017">
                 <circle cx="5" cy="12" r="1.75" />
@@ -95,7 +95,7 @@ export const SkillPageUI = ({
       </section>
 
       <section className={styles.similarSection}>
-        <h2 className={styles.similarTitle}>Похожие предложения</h2>
+        <h2 className={styles.similarTitle}>Similar offers</h2>
         <div className={styles.similarGrid}>
           {similarOffers.map(({ id, ...offerProps }) => (
             <UserCard key={id} {...offerProps} variant="compact" />

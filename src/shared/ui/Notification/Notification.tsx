@@ -117,7 +117,7 @@ export const Notification = ({
         type="button"
         className={styles.closeButton}
         onClick={handleClose}
-        aria-label="Закрыть уведомление"
+        aria-label="Dismiss notification"
       >
         <CloseIcon />
       </button>

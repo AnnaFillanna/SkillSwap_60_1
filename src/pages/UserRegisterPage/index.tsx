@@ -34,12 +34,12 @@ export default function UserRegisterPage() {
     setError('')
 
     if (!values.name.trim() || !values.birthDate || !values.city) {
-      setError('Заполните имя, дату рождения и город')
+      setError('Enter your name, date of birth and city')
       return
     }
 
-    if (values.gender === 'Не указан') {
-      setError('Пожалуйста, укажите пол')
+    if (values.gender === 'Not specified') {
+      setError('Please select your gender')
       return
     }
 
@@ -57,7 +57,7 @@ export default function UserRegisterPage() {
 
       navigate(ROUTES.REGISTER_STEP_3)
     } catch {
-      setError('Не удалось сохранить данные профиля')
+      setError('Could not save your profile')
     }
   }
 

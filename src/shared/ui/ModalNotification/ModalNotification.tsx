@@ -19,7 +19,7 @@ export function ModalNotification({
   onButtonClick,
 }: ModalNotificationProps) {
   return (
-    <div className={styles.container} aria-label="Уведомление">
+    <div className={styles.container} aria-label="Notification">
       <div className={styles.body}>
         <div className={styles.iconContainer}></div>
         <div className={styles.textContainer}>
@@ -31,7 +31,7 @@ export function ModalNotification({
       {hasButton && (
         <div className={styles.buttonContainer}>
           <Button variant="primary" to={buttonTo} onClick={onButtonClick} className={styles.button}>
-            Перейти
+            View
           </Button>
         </div>
       )}

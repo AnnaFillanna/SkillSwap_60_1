@@ -83,7 +83,7 @@ export const ProfileInterface = ({
           <Input
             value={formState.email}
             onChange={handleFieldChange('email')}
-            label="Почта"
+            label="Email"
             type="email"
           />
           <button
@@ -91,32 +91,32 @@ export const ProfileInterface = ({
             type="button"
             onClick={() => setIsPasswordEditing(() => true)}
           >
-            Изменить пароль
+            Change password
           </button>
           {isPasswordEditing && (
             <>
-              <Input value={password} onChange={setPassword} type="password" label="Новый пароль" />
+              <Input value={password} onChange={setPassword} type="password" label="New password" />
               <div className={styles.fieldsInRow}>
                 <Button
                   variant="secondary"
-                  onClick={() => setIsPasswordEditing(() => false)}
+                  onClick={() => { setPassword(''); setIsPasswordEditing(false) }}
                   fullWidth
                 >
-                  Отменить
+                  Cancel
                 </Button>
-                <Button fullWidth>Подтвердить</Button>
+                <Button fullWidth>Confirm</Button>
               </div>
             </>
           )}
         </div>
-        <Input value={formState.name} onChange={handleFieldChange('name')} label="Имя" />
+        <Input value={formState.name} onChange={handleFieldChange('name')} label="Name" />
         <div className={styles.fieldsInRow}>
           <div className={styles.fieldWrapper}>
             <Input
               type="date"
               value={formState.birthDate}
               onChange={handleFieldChange('birthDate')}
-              label="Дата рождения"
+              label="Date of birth"
               readOnly
               onClick={(event) => {
                 event.preventDefault()
@@ -126,9 +126,9 @@ export const ProfileInterface = ({
           </div>
           <div className={styles.fieldWrapper}>
             <label>
-              Пол
+              Gender
               <Option
-                placeholder="Пол"
+                placeholder="Gender"
                 options={genderOptions.map((option) => option.label)}
                 value={
                   genderOptions.find((option) => option.value === formState.gender)?.label ?? null
@@ -146,9 +146,9 @@ export const ProfileInterface = ({
         </div>
         <div className={styles.fieldWrapper}>
           <label>
-            Город
+            City
             <Option
-              placeholder="Город"
+              placeholder="City"
               options={cityOptions}
               value={formState.city || null}
               onChange={handleFieldChange('city')}
@@ -156,7 +156,7 @@ export const ProfileInterface = ({
           </label>
         </div>
         <label className={styles.fieldWrapper}>
-          О себе
+          About me
           <div className={styles.aboutField}>
             <textarea
               className={styles.aboutTextarea}
@@ -166,12 +166,12 @@ export const ProfileInterface = ({
             <EditIcon className={styles.editIcon} width={24} height={24} aria-hidden />
           </div>
         </label>
-        <Button type="submit">Сохранить</Button>
+        <Button type="submit">Save</Button>
       </div>
       <div className={styles.avatar}>
-        <CircleImage src={user.avatarUrl || LogoIcon} alt="Аватар пользователя" size={244} />
+        <CircleImage src={user.avatarUrl || LogoIcon} alt="User avatar" size={244} />
         <button type="button" className={styles.galleryEditWrapper}>
-          <GalleryEdit width={24} height={24} aria-label="Изменить аватар" />
+          <GalleryEdit width={24} height={24} aria-label="Change avatar" />
         </button>
       </div>
       <Modal

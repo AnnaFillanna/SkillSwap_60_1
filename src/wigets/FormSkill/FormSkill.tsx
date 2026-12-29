@@ -58,16 +58,16 @@ export const FormSkill = ({ initialValues, onBack, onSubmit }: FormSkillProps) =
       }}
     >
       <Input
-        label="Название навыка"
-        placeholder="Введите название вашего навыка"
+        label="Skill title"
+        placeholder="Enter your skill title"
         value={values.title}
         onChange={handleTitleChange}
       />
 
       <div className={styles.field}>
-        Категория навыка
+        Skill category
         <Option
-          placeholder="Выберите категорию навыка"
+          placeholder="Choose a skill category"
           options={categoryOptions}
           value={selectedCategoryName}
           onChange={handleCategorySelect}
@@ -75,9 +75,9 @@ export const FormSkill = ({ initialValues, onBack, onSubmit }: FormSkillProps) =
       </div>
 
       <div className={styles.field}>
-        Подкатегория навыка
+        Skill subcategory
         <Option
-          placeholder="Выберите подкатегорию навыка"
+          placeholder="Choose a skill subcategory"
           options={subcategoryOptions}
           value={selectedSubcategoryName}
           onChange={handleSubcategorySelect}
@@ -85,10 +85,10 @@ export const FormSkill = ({ initialValues, onBack, onSubmit }: FormSkillProps) =
       </div>
 
       <label className={styles.field}>
-        Описание
+        Description
         <textarea
           className={styles.textarea}
-          placeholder="Коротко опишите, чему можете научить"
+          placeholder="Briefly describe what you can teach"
           value={values.description}
           onChange={(event) => handleDescriptionChange(event.target.value)}
           required
@@ -108,11 +108,11 @@ export const FormSkill = ({ initialValues, onBack, onSubmit }: FormSkillProps) =
           addImages(event.dataTransfer.files)
         }}
       >
-        <p>Перетащите или выберите изображения навыка</p>
+        <p>Drag and drop or choose images of your skill</p>
 
         <label className={styles.uploadLabel}>
           <img src="/images/svg/GalleryAdd.svg" alt="" aria-hidden="true" />
-          Выбрать изображения
+          Choose images
           <input
             className={styles.fileInput}
             type="file"
@@ -137,7 +137,7 @@ export const FormSkill = ({ initialValues, onBack, onSubmit }: FormSkillProps) =
                 type="button"
                 className={styles.removeButton}
                 onClick={() => removeImage(index)}
-                aria-label={`Удалить ${image.name}`}
+                aria-label={`Remove ${image.name}`}
               >
                 ×
               </button>
@@ -148,11 +148,11 @@ export const FormSkill = ({ initialValues, onBack, onSubmit }: FormSkillProps) =
 
       <div className={styles.actions}>
         <Button variant="secondary" type="button" onClick={onBack} fullWidth>
-          Назад
+          Back
         </Button>
 
         <Button variant="primary" type="submit" disabled={!isFormValid} fullWidth>
-          Продолжить
+          Continue
         </Button>
       </div>
     </form>

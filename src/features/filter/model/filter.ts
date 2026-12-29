@@ -3,8 +3,8 @@ import { SKILL_CATEGORIES } from '@/shared/lib/constants'
 import type { FilterParams, FilterMode, FilterGender } from './types'
 
 const GENDER_MAP: Record<FilterGender, User['gender']> = {
-  Мужской: 'male',
-  Женский: 'female',
+  Male: 'male',
+  Female: 'female',
 }
 
 const MODE_MAP: Record<Exclude<FilterMode, 'all'>, SkillType> = {

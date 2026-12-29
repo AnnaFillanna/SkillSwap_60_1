@@ -60,7 +60,7 @@ export default function CreateSkillPage() {
       setImages(imageUrls)
       setIsPreviewOpen(true)
     } catch {
-      setError('Не удалось загрузить изображения')
+      setError('Could not load images')
     }
   }
 
@@ -92,16 +92,16 @@ export default function CreateSkillPage() {
         !subcategory
       ) {
         throw new Error(
-          'Заполните данные всех этапов регистрации',
+          'Complete all registration steps',
         )
       }
 
       if (
-        profile.gender !== 'Мужской' &&
-        profile.gender !== 'Женский'
+        profile.gender !== 'Male' &&
+        profile.gender !== 'Female'
       ) {
         throw new Error(
-          'Вернитесь на второй этап и укажите пол',
+          'Go back to step 2 and select your gender',
         )
       }
 
@@ -133,7 +133,7 @@ export default function CreateSkillPage() {
       const userProfile: Partial<User> = {
         id: userId,
         name: profile.name,
-        gender: profile.gender === 'Мужской' ? 'male' : 'female',
+        gender: profile.gender === 'Male' ? 'male' : 'female',
         birthDate: profile.birthDate.split('.').reverse().join('-'),
         city: profile.city,
         about: '',
@@ -175,7 +175,7 @@ export default function CreateSkillPage() {
       setError(
         err instanceof Error
           ? err.message
-          : 'Не удалось завершить регистрацию',
+          : 'Could not complete registration',
       )
     } finally {
       isSubmitting.current = false
@@ -203,9 +203,9 @@ export default function CreateSkillPage() {
           onClose={() => setIsPreviewOpen(false)}
         >
           <div className={styles.previewHeader}>
-            <h2>Ваше предложение</h2>
+            <h2>Your offer</h2>
             <p>
-              Пожалуйста, проверьте и подтвердите правильность данных
+              Please review and confirm your details
             </p>
           </div>
 
@@ -230,7 +230,7 @@ export default function CreateSkillPage() {
                 className={styles.backLink}
                 onClick={handleBack}
               >
-                Вернуться на второй этап
+                Back to step 2
               </button>
             </div>
           )}
